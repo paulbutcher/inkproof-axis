@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.17.1]
+## [0.18.0]
 
 - Float to Nat and Int conversions use `Float.toNat` and `Float.toInt` from inkproof-float 0.10.0 (inkproof-axis#75).
 
