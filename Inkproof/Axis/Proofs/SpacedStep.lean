@@ -6,6 +6,8 @@ import Inkproof.Axis.Scales
 
 namespace Inkproof.Axis.Proofs
 
+open Inkproof.Float
+
 theorem stepMultiples_eq : stepMultiples = [1, 2, 2.5, 5] := rfl
 
 theorem scaleByPow10_nonneg (m : Float) (k : Int) (h : 0 ≤ k) :
@@ -61,8 +63,8 @@ local instance : IntCast Float := ⟨Float.ofInt⟩
 
 /-- The ticks are multiples of the step: `i + first` times it, over the multiples that `Grid.cover` finds within the range. -/
 theorem mem_gridTicks (lo hi step t : Float) (h : t ∈ gridTicks lo hi step) :
-    ∃ i < (Grid.cover (fun x : Float => x.floor.toInt64.toInt) lo hi step).count,
-      t = (Grid.cover (fun x : Float => x.floor.toInt64.toInt) lo hi step).value i := by
+    ∃ i < (Grid.cover (fun x : Float => x.floor.toInt) lo hi step).count,
+      t = (Grid.cover (fun x : Float => x.floor.toInt) lo hi step).value i := by
   unfold gridTicks at h
   split at h
   · dsimp only at h

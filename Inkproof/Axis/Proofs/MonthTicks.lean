@@ -7,6 +7,8 @@ import Inkproof.Axis.MonthTicks
 
 namespace Inkproof.Axis.Proofs
 
+open Inkproof.Float
+
 open Inkproof.Core.Calendar Inkproof.Axis
 
 theorem monthIndex_monthStartDay (k : Int) : monthIndex (monthStartDay k) = k := by
@@ -166,7 +168,7 @@ theorem timeTickLabelsAt_eq (off : Int → Int) (months : List String) (step : F
     (ticks : List Float) :
     timeTickLabelsAt off months step ticks =
       if ticks.all (fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15) then
-        timeLabelsAt off months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+        timeLabelsAt off months step.floor.toNat (ticks.map fun t => t.floor.toInt)
       else [] := rfl
 
 theorem timeContexts_eq (months : List String) (step : Nat) (ticks : List Int) :
@@ -198,7 +200,7 @@ theorem timeTickContextsAt_eq (off : Int → Int) (months : List String) (step :
     (ticks : List Float) :
     timeTickContextsAt off months step ticks =
       if ticks.all (fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15) then
-        timeContextsAt off months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+        timeContextsAt off months step.floor.toNat (ticks.map fun t => t.floor.toInt)
       else [] := rfl
 
 end Inkproof.Axis.Proofs

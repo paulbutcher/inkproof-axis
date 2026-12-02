@@ -2,7 +2,10 @@
 Copyright (c) 2026 Paul Butcher. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Inkproof.Float.ToNat
 import Inkproof.Axis.Label
+
+open Inkproof.Float
 
 namespace Inkproof.Axis
 
@@ -37,7 +40,7 @@ end NumberFormat
 def floatLabel (loc : Locale) (p : Nat) (x : Float) : String :=
   letI : IntCast Float := ⟨Float.ofInt⟩
   letI : NatCast Float := ⟨Nat.toFloat⟩
-  label loc (fun y => y.floor.toInt64.toInt) p x
+  label loc (fun y => y.floor.toInt) p x
 
 /-- The text of `x` at `p` decimals, in the compact unit its size selects. -/
 def NumberFormat.formatAt (fmt : NumberFormat) (p : Nat) (x : Float) : String :=

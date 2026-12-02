@@ -6,9 +6,11 @@ import Inkproof.Axis.TickLabels
 
 namespace Inkproof.Axis.Proofs
 
+open Inkproof.Float
+
 theorem floatLabel_eq (loc : Locale) (p : Nat) (x : Float) :
     floatLabel loc p x = String.ofList (formatChars loc p
-      ((x * (10 ^ p : Nat).toFloat + (Float.ofInt 1) / (Float.ofInt 2)).floor.toInt64.toInt)) := rfl
+      ((x * (10 ^ p : Nat).toFloat + (Float.ofInt 1) / (Float.ofInt 2)).floor.toInt)) := rfl
 
 theorem formatAt_eq (fmt : NumberFormat) (p : Nat) (x : Float) :
     fmt.formatAt p x = floatLabel fmt.locale p (NumberFormat.scaleDown (fmt.magnitude x) x) ++

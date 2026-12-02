@@ -7,6 +7,8 @@ import Inkproof.Axis.Proofs.TimeLabel
 
 namespace Inkproof.Axis.Proofs
 
+open Inkproof.Float
+
 open Inkproof.Axis Inkproof.Core.Decimal
 
 theorem renderWith_default (months : List String) (l : TimeLabel) :
@@ -110,7 +112,7 @@ theorem timeTickContextsAtWith_eq (style : TimeStyle) (off : Int → Int) (month
     (ticks : List Float) :
     timeTickContextsAtWith style off months step ticks =
       if ticks.all (fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15) then
-        timeContextsAtWith style off months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+        timeContextsAtWith style off months step.floor.toNat (ticks.map fun t => t.floor.toInt)
       else [] := rfl
 
 theorem durationTicksAtSpaced_eq (off : Int → Int) (lo hi extent spacing : Float) :
@@ -118,7 +120,7 @@ theorem durationTicksAtSpaced_eq (off : Int → Int) (lo hi extent spacing : Flo
       match ordered lo hi, durationStepSpaced (hi - lo) extent spacing with
       | some (a, b), some step =>
         if a.abs < 1e15 && b.abs < 1e15 && 1 ≤ step && step < 1e15 then
-          (step, (clockTicks off step.floor.toUInt64.toNat a.ceil.toInt64.toInt b.floor.toInt64.toInt).map Float.ofInt)
+          (step, (clockTicks off step.floor.toNat a.ceil.toInt b.floor.toInt).map Float.ofInt)
         else (step, [])
       | _, _ => (0, []) := rfl
 

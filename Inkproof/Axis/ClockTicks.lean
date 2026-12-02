@@ -7,6 +7,8 @@ import Inkproof.Axis.Ticks
 
 namespace Inkproof.Axis
 
+open Inkproof.Float
+
 /-- The multiples of `n` (`n = 0` counts as 1) from `a` to `b`, ascending. -/
 def multiplesIn (n : Nat) (a b : Int) : List Int :=
   let m : Int := (max n 1 : Nat)
@@ -24,7 +26,7 @@ def durationTicksAt (off : Int → Int) (lo hi : Float) (target : Nat) : Float �
   let b := if hi < lo then lo else hi
   let step := durationStep (b - a) target
   if a.isFinite && b.isFinite && a.abs < 1e15 && b.abs < 1e15 && a < b && 1 ≤ step && step < 1e15 then
-    (step, (clockTicks off step.floor.toUInt64.toNat a.ceil.toInt64.toInt b.floor.toInt64.toInt).map Float.ofInt)
+    (step, (clockTicks off step.floor.toNat a.ceil.toInt b.floor.toInt).map Float.ofInt)
   else (step, durationTicks lo hi target)
 
 /-- The shortest entry of `durationSteps` at least `span * spacing / extent` seconds, the step that keeps ticks `spacing` pixels apart over `extent` pixels showing `span` seconds; below a second, a 1, 2 or 5 times a power of ten, and above the table a power-of-ten number of days. `none` unless that length is positive and finite. -/
@@ -42,7 +44,7 @@ def durationTicksAtSpaced (off : Int → Int) (lo hi extent spacing : Float) : F
   match ordered lo hi, durationStepSpaced (hi - lo) extent spacing with
   | some (a, b), some step =>
     if a.abs < 1e15 && b.abs < 1e15 && 1 ≤ step && step < 1e15 then
-      (step, (clockTicks off step.floor.toUInt64.toNat a.ceil.toInt64.toInt b.floor.toInt64.toInt).map Float.ofInt)
+      (step, (clockTicks off step.floor.toNat a.ceil.toInt b.floor.toInt).map Float.ofInt)
     else (step, [])
   | _, _ => (0, [])
 

@@ -2,8 +2,11 @@
 Copyright (c) 2026 Paul Butcher. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Inkproof.Float.ToNat
 import Inkproof.Core.Calendar
 import Inkproof.Core.Decimal
+
+open Inkproof.Float
 
 namespace Inkproof.Axis
 
@@ -129,7 +132,7 @@ def timeLabels (months : List String) (step : Nat) (ticks : List Int) : List Str
 /-- `timeLabels` for ticks and a step in float seconds, as `durationTicks` returns them (the step rounds down to a whole number of seconds). No labels if a tick is not a finite number of seconds below 10 ^ 15 in size. -/
 def timeTickLabels (months : List String) (step : Float) (ticks : List Float) : List String :=
   if ticks.all fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15 then
-    timeLabels months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+    timeLabels months step.floor.toNat (ticks.map fun t => t.floor.toInt)
   else []
 
 /-- The line a host draws under the label of the tick at `t`, given the previous tick `prev` (none for the first): the year where a date or month label starts a new year, or is first; the date where a clock label starts a new day, or is first. -/

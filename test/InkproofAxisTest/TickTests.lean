@@ -9,6 +9,7 @@ namespace InkproofAxisTest.TickTests
 
 open InkproofTools.Test
 open Inkproof.Axis
+open Inkproof.Float
 
 private def pairs (xs : List Float) : List (Float × Float) := xs.zip xs.tail
 
@@ -185,7 +186,7 @@ private def scaleAdapters : TestCase := .mk "Scale adapters tick the scale's vis
 private def roundDigits (digits : Nat) (x : Float) : Float :=
   if x == 0 then x
   else
-    let k : Int := digits - 1 - (Float.floor x.abs.log10).toInt64.toInt
+    let k : Int := digits - 1 - (Float.floor x.abs.log10).toInt
     if 0 ≤ k then (x * Float.pow 10 (Float.ofInt k)).round / Float.pow 10 (Float.ofInt k)
     else (x / Float.pow 10 (Float.ofInt (-k))).round * Float.pow 10 (Float.ofInt (-k))
 

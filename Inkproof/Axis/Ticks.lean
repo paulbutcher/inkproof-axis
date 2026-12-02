@@ -2,13 +2,16 @@
 Copyright (c) 2026 Paul Butcher. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Inkproof.Float.ToNat
 import Inkproof.Axis.Grid
 import Inkproof.Axis.Decade
 import Inkproof.Axis.Categorical
 
+open Inkproof.Float
+
 namespace Inkproof.Axis
 
-private def floorInt (x : Float) : Int := x.floor.toInt64.toInt
+private def floorInt (x : Float) : Int := x.floor.toInt
 
 /-- A step of 1, 2, 5 or 10 times a power of ten, about `span / target` long. -/
 def niceStep (span : Float) (target : Nat) : Float :=
@@ -121,7 +124,7 @@ def logTicksIn (base : Nat) (lo hi : Float) (target : Nat) : List Float :=
       letI : IntCast Float := ⟨Float.ofInt⟩
       letI : NatCast Float := ⟨fun n => n.toFloat⟩
       let decades := logBase base hi - logBase base lo
-      let stride := (decades / (max target 1).toFloat).ceil.toUInt64.toNat |> max 1
+      let stride := (decades / (max target 1).toFloat).ceil.toNat |> max 1
       let ts := decadeTicks floorInt (logBase base) (powBase base) lo hi stride
       if ts.length ≥ 2 && Ticks.Valid lo hi ts then ts else linearTicks lo hi target
   | none => []
@@ -186,7 +189,7 @@ def categoricalIndices (n : Nat) (lo hi : Float) (target : Nat) : List Nat :=
   | some (lo, hi) =>
     letI : IntCast Float := ⟨Float.ofInt⟩
     let visible := (min hi (n.toFloat - 1) - max lo 0).floor + 1
-    let stride := (visible / (max target 1).toFloat).ceil.toUInt64.toNat |> max 1
+    let stride := (visible / (max target 1).toFloat).ceil.toNat |> max 1
     categoricalTicks floorInt n lo hi stride
   | none => []
 

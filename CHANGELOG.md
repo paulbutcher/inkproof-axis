@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.17.1]
+
+- Float to Nat and Int conversions use `Float.toNat` and `Float.toInt` from inkproof-float 0.10.0 (inkproof-axis#75).
+
 ## [0.17.0]
 
 - `NumberFormat.unit`: a unit written after every label and its compact suffix (inkproof-axis#66).

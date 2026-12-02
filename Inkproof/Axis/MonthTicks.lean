@@ -6,6 +6,8 @@ import Inkproof.Axis.TimeLabel
 
 namespace Inkproof.Axis
 
+open Inkproof.Float
+
 open Inkproof.Core.Calendar
 
 /-- The month a day (counted from 1970-01-01) falls in, as twelve times its year plus its month number from zero. -/
@@ -42,7 +44,7 @@ def timeLabelsAt (off : Int → Int) (months : List String) (step : Nat) (ticks 
 /-- `timeTickLabels` for ticks whose local time is `off t` seconds east of UTC at instant `t`, with the offset of each tick taken at its floor in whole seconds. -/
 def timeTickLabelsAt (off : Int → Int) (months : List String) (step : Float) (ticks : List Float) : List String :=
   if ticks.all fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15 then
-    timeLabelsAt off months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+    timeLabelsAt off months step.floor.toNat (ticks.map fun t => t.floor.toInt)
   else []
 
 /-- `timeContexts` for ticks whose local time is `off t` seconds east of UTC at instant `t`. -/
@@ -52,7 +54,7 @@ def timeContextsAt (off : Int → Int) (months : List String) (step : Nat) (tick
 /-- `timeContextsAt` for ticks and a step in float seconds, converted as in `timeTickLabelsAt`; none if a tick is not a finite number of seconds below 10 ^ 15 in size. -/
 def timeTickContextsAt (off : Int → Int) (months : List String) (step : Float) (ticks : List Float) : List (Option String) :=
   if ticks.all fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15 then
-    timeContextsAt off months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+    timeContextsAt off months step.floor.toNat (ticks.map fun t => t.floor.toInt)
   else []
 
 /-- `timeLabelsAt` with the writing of `style`. -/
@@ -62,7 +64,7 @@ def timeLabelsAtWith (style : TimeStyle) (off : Int → Int) (months : List Stri
 /-- `timeTickLabelsAt` with the writing of `style`. -/
 def timeTickLabelsAtWith (style : TimeStyle) (off : Int → Int) (months : List String) (step : Float) (ticks : List Float) : List String :=
   if ticks.all fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15 then
-    timeLabelsAtWith style off months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+    timeLabelsAtWith style off months step.floor.toNat (ticks.map fun t => t.floor.toInt)
   else []
 
 /-- `timeContextsAt` with the writing of `style`. -/
@@ -72,7 +74,7 @@ def timeContextsAtWith (style : TimeStyle) (off : Int → Int) (months : List St
 /-- `timeTickContextsAt` with the writing of `style`. -/
 def timeTickContextsAtWith (style : TimeStyle) (off : Int → Int) (months : List String) (step : Float) (ticks : List Float) : List (Option String) :=
   if ticks.all fun t => t.isFinite && t.abs < 1e15 && step.isFinite && 0 ≤ step && step < 1e15 then
-    timeContextsAtWith style off months step.floor.toUInt64.toNat (ticks.map fun t => t.floor.toInt64.toInt)
+    timeContextsAtWith style off months step.floor.toNat (ticks.map fun t => t.floor.toInt)
   else []
 
 end Inkproof.Axis
